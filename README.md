@@ -10,6 +10,10 @@ Built with Next.js 16 (App Router), React 19, Tailwind CSS v4, and [`pixelfx`](h
 
 ## Demo
 
+[![Watch the Docket promo](public/docket-promo-poster.jpg)](public/docket-promo.mp4)
+
+> Watch the 68-second promo: [`public/docket-promo.mp4`](public/docket-promo.mp4). It covers every feature across the web app, the Android app and the WhatsApp bot: quoted answers, refusals, multi-document Q&A, voice, 18 answer languages, OCR, links, study sets, fix code, and light/dark themes. It's rendered from [`demo/promo`](demo/promo) (`node demo/promo/render.mjs`).
+
 [![Watch the Docket demo](public/docket-demo-poster.jpg)](public/docket-demo.mp4)
 
 > Watch the full walkthrough: [`public/docket-demo.mp4`](public/docket-demo.mp4) — showcasing the landing page, PDF upload & cited Q&A, off-topic refusal, light/dark theme switching, and code debugging.

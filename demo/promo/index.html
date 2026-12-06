@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Docket promo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Funnel+Sans:wght@400;500;600;700;800&family=Pixelify+Sans:wght@500;700&family=Red+Hat+Mono:wght@400;600&family=Noto+Sans+Devanagari:wght@500;700&family=Noto+Sans+Tamil:wght@500;700&display=block" rel="stylesheet">
+<style>
+:root{--ink:#1d1530;--pink:#c2306a;--pink2:#d9467a;--paper:#fbf6f2;--yellow:#ffd166;--lav:#b18cff;--stage:#f3eaf3;--line:#e2d6e2;--good:#13834a;--soft:#5a5070}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:1080px;overflow:hidden;background:var(--paper)}
+body{font-family:'Funnel Sans','Noto Sans Devanagari','Noto Sans Tamil',sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+#stage{position:relative;width:1920px;height:1080px;overflow:hidden}
+#bg{position:absolute;inset:0;background-image:linear-gradient(rgba(29,21,48,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(29,21,48,.055) 1px,transparent 1px);background-size:48px 48px}
+.glow{position:absolute;border-radius:50%;filter:blur(90px);opacity:.55}
+.deco{position:absolute;font-family:'Pixelify Sans';font-weight:700;color:var(--pink);opacity:.35}
+.sq{position:absolute;width:26px;height:26px;border:3px solid var(--ink);border-radius:6px;background:var(--yellow);opacity:.55}
+.scene{position:absolute;inset:0;opacity:0;display:none}
+.bgword{position:absolute;top:50%;left:0;white-space:nowrap;font-weight:800;font-size:460px;letter-spacing:-.05em;color:transparent;-webkit-text-stroke:3px rgba(194,48,106,.13);transform:translateY(-50%)}
+.abs{position:absolute}
+.h{position:absolute;font-weight:800;letter-spacing:-.05em;line-height:.98;font-size:132px}
+.h em{font-style:normal;color:var(--pink)}
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .03em .14em;margin-bottom:-.14em}
+.w>span{display:inline-block}
+.h em .w>span{background:linear-gradient(transparent 80%,var(--yellow) 80%,var(--yellow) 93%,transparent 93%)}
+.card{position:absolute;background:#fff;border:3px solid var(--ink);border-radius:22px;box-shadow:9px 9px 0 var(--ink)}
+.chip{position:absolute;display:inline-flex;align-items:center;gap:10px;padding:10px 22px;border:3px solid var(--ink);border-radius:999px;background:var(--yellow);font-weight:700;font-size:26px;box-shadow:4px 4px 0 var(--ink);white-space:nowrap}
+.chip.w2{background:#fff}.chip.pk{background:#ffd9e6}.chip.gr{background:#d4f5df}.chip.lv{background:#e7dcff}
+.pix{font-family:'Pixelify Sans';font-weight:700}
+.mono{font-family:'Red Hat Mono',monospace}
+/* ---------- dark web app ---------- */
+.win{position:absolute;border:3px solid var(--ink);border-radius:20px;box-shadow:12px 12px 0 var(--ink);overflow:hidden;background:#0d0d0f}
+.chrome{height:52px;background:#f3eaf3;border-bottom:3px solid var(--ink);display:flex;align-items:center;gap:10px;padding:0 18px}
+.chrome i{width:14px;height:14px;border-radius:50%;border:2px solid var(--ink);display:block}
+.chrome .url{margin-left:18px;flex:1;max-width:520px;height:32px;border-radius:10px;background:#fff;border:2px solid var(--ink);display:flex;align-items:center;padding:0 14px;font:600 16px 'Red Hat Mono'}
+.app{position:absolute;inset:52px 0 0 0;display:flex;color:#e4e4e7;font-size:17px}
+.app.light{background:#fbf6f2;color:#2c2340}
+.side{width:240px;background:#0d0d0f;border-right:1px solid #333;padding:18px 14px;position:relative}
+.light .side{background:#fff;border-color:#e2d6e2}
+.side .brand{display:flex;align-items:center;gap:10px;font:700 24px 'Pixelify Sans';color:#fff;margin-bottom:18px}
+.light .side .brand{color:#1d1530}
+.side .new{border:1px solid #444;border-radius:10px;padding:9px 12px;font-weight:600;margin-bottom:12px}
+.light .side .new{border-color:#e2d6e2}
+.side .lbl{font-size:13px;color:#7c7c88;text-transform:uppercase;letter-spacing:.08em;margin:14px 4px 6px}
+.side .it{padding:8px 10px;border-radius:8px;color:#a1a1aa;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.side .it.on{background:#1f1b2b;color:#fff}
+.light .side .it.on{background:#f3eaf3;color:#1d1530}
+.main{flex:1;position:relative;background:#000}
+.light .main{background:#fbf6f2}
+.viewer{width:420px;background:#15131d;border-left:1px solid #333;position:relative;padding:18px 22px;font-size:15px;line-height:1.6;color:#c9c9d2}
+.seg{position:absolute;left:50%;top:16px;transform:translateX(-50%);display:flex;border:1px solid #333;border-radius:12px;padding:4px;gap:4px;font-weight:600;font-size:15px}
+.seg span{padding:7px 16px;border-radius:9px;color:#a1a1aa}
+.seg span.on{background:#b18cff;color:#120b20}
+.dk-card{position:absolute;background:#15131d;border:1px solid #333;border-radius:14px;padding:14px 18px}
+.bubble{position:absolute;background:#b18cff;color:#120b20;border-radius:16px 16px 4px 16px;padding:12px 18px;font-weight:600}
+.quote{border-left:3px solid #b18cff;padding:8px 12px;background:#1f1b2b;border-radius:0 8px 8px 0;color:#e4e4e7;font-style:italic;margin-top:12px}
+.cite{display:inline-block;font:600 13px 'Red Hat Mono';color:#b18cff;border:1px solid #b18cff;border-radius:6px;padding:1px 7px;margin-left:6px;font-style:normal}
+.composer{position:absolute;left:24px;right:24px;bottom:22px;height:58px;border:1px solid #444;border-radius:14px;background:#0d0d0f;display:flex;align-items:center;padding:0 12px 0 18px;gap:12px;color:#7c7c88}
+.composer .txt{flex:1;color:#fff}
+.send{width:38px;height:38px;border-radius:10px;background:#b18cff;display:grid;place-items:center;color:#120b20;font-weight:800}
+mark.hl{background:linear-gradient(rgba(255,209,102,.85),rgba(255,209,102,.85)) no-repeat;background-size:0% 100%;color:inherit;border-radius:3px}
+.viewer mark.hl{color:#120b20}
+/* ---------- phones ---------- */
+.phone{position:absolute;width:410px;height:840px;border:11px solid var(--ink);border-radius:60px;background:var(--ink);box-shadow:14px 14px 0 rgba(29,21,48,.22)}
+.screen{position:absolute;inset:0;border-radius:49px;overflow:hidden;background:#fbf6f2;font-size:16px}
+.notch{position:absolute;top:12px;left:50%;width:120px;height:32px;margin-left:-60px;border-radius:20px;background:var(--ink);z-index:5}
+.sbar{height:54px;display:flex;justify-content:space-between;align-items:center;padding:6px 30px 0;font-weight:700;font-size:15px}
+.mhead{display:flex;align-items:center;gap:10px;padding:8px 18px;font:700 22px 'Pixelify Sans'}
+.mseg{margin:6px 18px 10px;display:flex;background:#f3eaf3;border-radius:12px;padding:4px;font-weight:700;font-size:15px}
+.mseg span{flex:1;text-align:center;padding:9px;border-radius:9px;color:#5a5070}
+.mseg span.on{background:#c2306a;color:#fff}
+.mb{position:absolute;border-radius:16px;padding:11px 14px;font-size:15px;line-height:1.4}
+.mb.u{right:16px;background:#c2306a;color:#fff;border-radius:16px 16px 4px 16px;font-weight:600}
+.mb.a{left:16px;right:40px;background:#fff;border:1.5px solid #e2d6e2}
+.mquote{border-left:3px solid #c2306a;padding:4px 9px;margin-top:8px;background:#fbf0f5;font-style:italic;font-size:14px}
+.mcomp{position:absolute;left:14px;right:14px;bottom:26px;height:54px;border-radius:16px;border:1.5px solid #e2d6e2;background:#fff;display:flex;align-items:center;padding:0 8px 0 16px;gap:8px;color:#75698a}
+.mic{width:38px;height:38px;border-radius:50%;background:#f3eaf3;display:grid;place-items:center}
+.msend{width:38px;height:38px;border-radius:12px;background:#c2306a;color:#fff;display:grid;place-items:center;font-weight:800}
+/* code */
+.code{font:500 21px/1.75 'Red Hat Mono';color:#e4e4e7;white-space:pre}
+.ln{display:inline-block;width:34px;color:#555;text-align:right;margin-right:18px}
+.kw{color:#ff79c6}.fn{color:#6bd3ff}.nu{color:#ffd166}.st{color:#7dff9b}
+.lineband{position:absolute;left:0;right:0;height:37px}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="bg"></div>
+  <div class="glow" id="g1" style="width:700px;height:700px;background:#ffc9dc"></div>
+  <div class="glow" id="g2" style="width:640px;height:640px;background:#ffe8a8"></div>
+  <div class="glow" id="g3" style="width:520px;height:520px;background:#e4d6ff"></div>
+  <div id="decos"></div>
+
+  <!-- 1. INTRO 0–4 -->
+  <section class="scene" data-s="0" data-e="4" data-bgword="SKIM">
+    <div class="chip" style="left:50%;top:300px;margin-left:-250px" data-a="pop 0.2 0.5">📄 For every file you've ever skimmed</div>
+    <h1 class="h kin" style="left:0;right:0;top:400px;text-align:center;font-size:190px" data-t="0.5">Stop <em>skimming.</em></h1>
+    <div class="abs" style="left:50%;top:680px;width:900px;margin-left:-450px;text-align:center;font-size:40px;font-weight:600;color:var(--soft)" data-a="up 1.5 0.6">Your documents already have the answers.</div>
+  </section>
+
+  <!-- 2. LOGO 4–8 -->
+  <section class="scene" data-s="4" data-e="8" id="sLogo">
+    <div class="card fly" style="left:180px;top:150px;width:200px;height:240px;--r:-12deg" data-fx="-700 -300"><div style="padding:22px;font:700 34px 'Pixelify Sans'">PDF</div><div style="margin:0 22px;height:10px;background:#ffd9e6;border-radius:5px"></div><div style="margin:12px 22px;height:10px;background:#f3eaf3;border-radius:5px"></div><div style="margin:0 22px;height:10px;background:#f3eaf3;border-radius:5px;width:60%"></div></div>
+    <div class="card fly" style="left:1500px;top:120px;width:210px;height:200px;background:#ffd9e6;--r:10deg" data-fx="700 -300"><div style="padding:22px;font:700 34px 'Pixelify Sans'">DOCX</div><div style="margin:0 22px;height:10px;background:#fff;border-radius:5px"></div><div style="margin:12px 22px;height:10px;background:#fff;border-radius:5px;width:70%"></div></div>
+    <div class="card fly" style="left:240px;top:700px;width:190px;height:190px;background:var(--yellow);--r:8deg" data-fx="-700 400"><div style="padding:22px;font:700 34px 'Pixelify Sans'">.MD</div><div style="padding:0 22px;font:600 20px 'Red Hat Mono'"># notes</div></div>
+    <div class="card fly" style="left:1480px;top:690px;width:220px;height:200px;background:#e7dcff;--r:-9deg" data-fx="700 400"><div style="padding:22px;font:700 34px 'Pixelify Sans'">📷 scan</div><div style="padding:0 22px;font-size:20px;font-weight:600">photo of a page</div></div>
+    <div class="card fly" style="left:820px;top:60px;width:280px;height:120px;background:#d4f5df;--r:-4deg" data-fx="0 -400"><div style="padding:20px 22px;font:700 30px 'Pixelify Sans'">🔗 link</div><div style="padding:0 22px;margin-top:-10px;font:500 17px 'Red Hat Mono'">https://…/policy</div></div>
+    <div class="card fly" style="left:830px;top:860px;width:260px;height:120px;--r:5deg" data-fx="0 400"><div style="padding:20px 22px;font:700 30px 'Pixelify Sans'">TXT</div></div>
+    <div class="abs" style="left:0;right:0;top:330px;display:flex;justify-content:center;align-items:center;gap:34px" data-a="pop 1.2 0.7">
+      <div id="bigmark"></div>
+      <div class="pix" style="font-size:190px;line-height:1">Docket</div>
+    </div>
+    <div class="chip" style="left:50%;top:640px;margin-left:-215px;font-size:36px;padding:14px 32px" data-a="up 1.9 0.5">Read it. <span style="color:var(--pink)">Quote it.</span></div>
+    <div class="abs" style="left:0;right:0;top:760px;text-align:center;font-size:30px;font-weight:600;color:var(--soft)" data-a="up 2.3 0.5">The AI that answers from <b style="color:var(--ink)">your</b> documents — and proves it.</div>
+  </section>
+
+  <!-- 3. WEB Q&A 8–16 -->
+  <section class="scene" data-s="8" data-e="16" data-bgword="QUOTE">
+    <h1 class="h kin" style="left:80px;top:200px;font-size:108px;width:560px" data-t="0.1">Ask it. <em>Get the exact line.</em></h1>
+    <div class="chip w2" style="left:84px;top:640px" data-a="up 0.9 0.5">✅ Every quote server-checked</div>
+    <div class="chip pk" style="left:84px;top:720px" data-a="up 1.1 0.5">⚡ Streams word by word</div>
+    <div class="chip lv" style="left:84px;top:800px" data-a="up 1.3 0.5">🖥 Web app</div>
+    <div class="win" style="left:680px;top:110px;width:1180px;height:860px" data-a="right 0 0.7 200">
+      <div class="chrome"><i style="background:#ff6b8b"></i><i style="background:#ffd166"></i><i style="background:#7dff9b"></i><div class="url">docket.app/chat?mode=doc</div></div>
+      <div class="app">
+        <div class="side">
+          <div class="brand"><span class="mk" data-scale="2"></span>Docket</div>
+          <div class="new">＋ New chat</div>
+          <div class="new" style="color:#7c7c88">🔍 Search chats</div>
+          <div class="lbl">Today</div>
+          <div class="it on">Remote work policy</div>
+          <div class="it">Lease — rent questions</div>
+          <div class="it">average() bug</div>
+          <div class="lbl">Yesterday</div>
+          <div class="it">Biology ch. 4 notes</div>
+          <div class="it">Q3 board report</div>
+          <div class="lbl">Previous 7 days</div>
+          <div class="it">Employment contract</div>
+          <div class="it">Router manual</div>
+          <div style="position:absolute;bottom:18px;left:14px;right:14px;display:flex;justify-content:space-between;color:#7c7c88;font-size:14px"><span>⬇ Export .md</span><span>☾ Theme</span><span>?</span></div>
+        </div>
+        <div class="main">
+          <div class="seg"><span class="on">Ask a document</span><span>Fix code</span></div>
+          <div class="dk-card" style="left:24px;right:24px;top:76px;display:flex;align-items:center;gap:14px" data-a="pop 0.9 0.45">
+            <div style="width:40px;height:48px;border-radius:6px;background:#ff6b8b;display:grid;place-items:center;font:700 12px 'Red Hat Mono';color:#120b20">PDF</div>
+            <div><div style="font-weight:700;color:#fff">remote-work-policy.pdf</div><div style="color:#7c7c88;font-size:14px">2 pages · 1,240 words · ready</div></div>
+            <div style="margin-left:auto;color:#7dff9b;font-weight:700">✓</div>
+          </div>
+          <div class="dk-card" style="left:24px;right:24px;top:166px" data-a="up 1.4 0.5" data-hide="3.7">
+            <div style="color:#b18cff;font-weight:700;font-size:14px;letter-spacing:.06em">SUMMARY</div>
+            <div style="margin-top:6px">Staff may work remotely up to three days a week with manager approval. Core hours are 10:00–16:00.</div>
+            <div style="color:#b18cff;font-weight:700;font-size:14px;letter-spacing:.06em;margin-top:14px">SUGGESTED QUESTIONS</div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;font-size:15px">
+              <span style="border:1px solid #444;border-radius:999px;padding:5px 12px" data-a="pop 1.8 0.3">How many WFH days?</span>
+              <span style="border:1px solid #444;border-radius:999px;padding:5px 12px" data-a="pop 1.9 0.3">What are core hours?</span>
+              <span style="border:1px solid #444;border-radius:999px;padding:5px 12px" data-a="pop 2.0 0.3">Who approves it?</span>
+              <span style="border:1px solid #444;border-radius:999px;padding:5px 12px" data-a="pop 2.1 0.3">Is equipment provided?</span>
+            </div>
+          </div>
+          <div class="bubble" style="right:24px;top:180px" data-a="up 3.7 0.35">How many days a week can I work from home?</div>
+          <div class="dk-card" style="left:24px;right:70px;top:260px;line-height:1.55" data-a="up 4.0 0.35">
+            <div style="display:flex;align-items:center;gap:8px;color:#b18cff;font-weight:700;font-size:14px;margin-bottom:6px"><span class="mk" data-scale="1"></span>DOCKET</div>
+            <div data-stream="4.1 11">You can work from home up to three days a week, as long as your manager approves the schedule. Core hours of 10:00 to 16:00 still apply.</div>
+            <div class="quote" data-a="up 5.4 0.4">“Employees may work remotely up to three (3) days per week with manager approval.”<span class="cite">p. 1 →</span></div>
+            <div style="display:flex;gap:18px;margin-top:12px;color:#7c7c88;font-size:14px" data-a="fade 6.2 0.4"><span>⧉ Copy</span><span>↻ Regenerate</span><span>👍</span><span>👎</span><span style="margin-left:auto">from the document · 1 quote</span></div>
+          </div>
+          <div class="composer"><span>📎</span><div class="txt"><span data-type="2.2 34" data-hide="3.7">How many days a week can I work from home?</span></div><span>🎤</span><div class="send">↑</div></div>
+        </div>
+        <div class="viewer">
+          <div style="display:flex;gap:8px;margin-bottom:14px;font-size:14px;font-weight:600"><span style="background:#b18cff;color:#120b20;border-radius:7px;padding:4px 10px">remote-work-policy.pdf</span><span style="border:1px solid #444;border-radius:7px;padding:4px 10px;color:#a1a1aa">p. 1</span><span style="border:1px solid #444;border-radius:7px;padding:4px 10px;color:#a1a1aa">p. 2</span></div>
+          <div style="font-weight:700;color:#fff;font-size:20px;margin-bottom:10px">Remote Work Policy</div>
+          <p style="margin-bottom:10px"><b style="color:#fff">1. Purpose.</b> This policy sets out how and when employees may work away from the office.</p>
+          <p style="margin-bottom:10px"><b style="color:#fff">2. Eligibility.</b> <mark class="hl" data-hl="5.5 0.8">Employees may work remotely up to three (3) days per week with manager approval.</mark> New starters are eligible after probation.</p>
+          <p style="margin-bottom:10px"><b style="color:#fff">3. Core hours.</b> All staff must be reachable between 10:00 and 16:00 local time.</p>
+          <p style="margin-bottom:10px"><b style="color:#fff">4. Equipment.</b> The company provides a laptop and a one-time home office allowance.</p>
+          <p><b style="color:#fff">5. Security.</b> Company data may only be accessed over the approved VPN.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. REFUSAL 16–20 -->
+  <section class="scene" data-s="16" data-e="20" data-bgword="NO GUESS">
+    <h1 class="h kin" style="left:0;right:0;top:110px;text-align:center;font-size:150px" data-t="0.05">Zero <em>guessing.</em></h1>
+    <div class="card" style="left:50%;top:420px;width:1000px;margin-left:-500px;height:270px;padding:34px" data-a="up 0.4 0.5">
+      <div style="display:flex;justify-content:flex-end"><div style="background:var(--pink);color:#fff;font-weight:700;font-size:28px;padding:14px 24px;border-radius:20px 20px 4px 20px" data-a="up 0.7 0.35">What's the capital of France?</div></div>
+      <div style="margin-top:28px;display:flex;gap:18px;align-items:flex-start" data-a="up 1.3 0.4">
+        <span class="mk" data-scale="3"></span>
+        <div style="border:3px solid var(--ink);border-radius:18px;padding:18px 24px;font-size:30px;font-weight:600;background:#fff6f9">I couldn't find the answer to that in the document.</div>
+      </div>
+    </div>
+    <div class="chip pk" style="left:1290px;top:380px;font-size:30px;--r:9deg;background:#ff6b8b;color:#fff" data-a="pop 1.9 0.4">NOT IN YOUR FILE</div>
+    <div class="chip w2" style="left:330px;top:770px" data-a="up 2.2 0.4">📌 Quotes or nothing</div>
+    <div class="chip w2" style="left:740px;top:770px" data-a="up 2.35 0.4">🛡 No outside knowledge</div>
+    <div class="chip w2" style="left:1190px;top:770px" data-a="up 2.5 0.4">🙅 Says when it doesn't know</div>
+  </section>
+
+  <!-- 5. MULTI DOC 20–24 -->
+  <section class="scene" data-s="20" data-e="24" data-bgword="COMPARE">
+    <h1 class="h kin" style="left:90px;top:170px;font-size:124px;width:820px" data-t="0.05">Five files. <em>One question.</em></h1>
+    <div class="chip w2" style="left:96px;top:520px" data-a="up 0.8 0.4">🔎 Long files? It finds the right part</div>
+    <div class="chip lv" style="left:96px;top:600px" data-a="up 1.0 0.4">📑 A tab per document</div>
+    <div class="card" style="left:1060px;top:140px;width:330px;height:110px;padding:22px;--r:-5deg" data-a="drop 0.2 0.5"><b style="font-size:24px">handbook.pdf</b><div style="color:var(--soft)">48 pages</div></div>
+    <div class="card" style="left:1430px;top:170px;width:330px;height:110px;padding:22px;background:#ffd9e6;--r:4deg" data-a="drop 0.3 0.5"><b style="font-size:24px">contract.docx</b><div style="color:var(--soft)">12 pages</div></div>
+    <div class="card" style="left:1010px;top:300px;width:300px;height:110px;padding:22px;background:var(--yellow);--r:3deg" data-a="drop 0.4 0.5"><b style="font-size:24px">notes.md</b><div style="color:var(--soft)">2,400 words</div></div>
+    <div class="card" style="left:1350px;top:320px;width:300px;height:110px;padding:22px;background:#e7dcff;--r:-3deg" data-a="drop 0.5 0.5"><b style="font-size:24px">faq.txt</b><div style="color:var(--soft)">plain text</div></div>
+    <div class="card" style="left:1690px;top:330px;width:200px;height:110px;padding:22px;background:#d4f5df;--r:6deg" data-a="drop 0.6 0.5"><b style="font-size:24px">📷 scan</b><div style="color:var(--soft)">OCR'd</div></div>
+    <div class="card" style="left:1000px;top:500px;width:860px;padding:26px 30px" data-a="up 1.3 0.45">
+      <div style="display:flex;justify-content:flex-end"><div style="background:var(--pink);color:#fff;font-weight:700;font-size:24px;padding:12px 20px;border-radius:18px 18px 4px 18px">Do the handbook and contract agree on notice?</div></div>
+      <div style="font-size:22px;margin-top:18px" data-stream="1.7 12">Not quite. The handbook asks for one month, but your contract says two.</div>
+      <div style="display:flex;gap:14px;margin-top:16px;font-size:18px">
+        <div style="flex:1;border-left:4px solid var(--pink);background:#fbf0f5;padding:10px 14px;font-style:italic" data-a="up 2.4 0.35">“…one month's written notice…” <b style="font-style:normal;color:var(--pink)">handbook.pdf · p. 31</b></div>
+        <div style="flex:1;border-left:4px solid #7a4fd6;background:#f3eefe;padding:10px 14px;font-style:italic" data-a="up 2.6 0.35">“…not less than two months…” <b style="font-style:normal;color:#7a4fd6">contract.docx · §9</b></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. VOICE / LANG / OCR 24–30 -->
+  <section class="scene" data-s="24" data-e="30" data-bgword="TALK">
+    <h1 class="h kin" style="left:0;right:0;top:80px;text-align:center;font-size:124px" data-t="0.05">Ask it the way <em>you talk.</em></h1>
+    <div class="card" style="left:110px;top:330px;width:540px;height:560px;padding:34px" data-a="up 0.4 0.5">
+      <div style="font-weight:800;font-size:30px">🎤 Speak your question</div>
+      <div style="display:flex;justify-content:center;align-items:center;gap:8px;height:190px" id="wave"></div>
+      <div style="border:3px solid var(--ink);border-radius:16px;padding:16px 20px;font-size:28px;font-weight:600;min-height:70px"><span data-type="1.4 16">मुझे हफ्ते में कितने दिन घर से काम करने की अनुमति है?</span></div>
+      <div style="margin-top:16px;color:var(--soft);font-size:20px" data-a="fade 3.6 0.4">Transcribed for you to check before asking.</div>
+    </div>
+    <div class="card" style="left:690px;top:330px;width:540px;height:560px;padding:34px" data-a="up 0.6 0.5">
+      <div style="font-weight:800;font-size:30px">🌐 Answers in your language</div>
+      <div style="position:relative;height:120px;margin-top:20px" id="langs"></div>
+      <div style="font-size:24px;line-height:1.5;border-left:5px solid var(--pink);padding-left:16px" data-a="up 2.4 0.4">आप हफ्ते में <b>तीन दिन</b> तक घर से काम कर सकते हैं।</div>
+      <div style="font-size:18px;color:var(--soft);margin-top:16px;font-style:italic" data-a="up 2.8 0.4">Quote stays exact: “Employees may work remotely up to three (3) days per week…”</div>
+      <div class="chip w2" style="position:relative;margin-top:24px;font-size:22px" data-a="pop 3.4 0.4">18 languages</div>
+    </div>
+    <div class="card" style="left:1270px;top:330px;width:540px;height:560px;padding:34px;overflow:hidden" data-a="up 0.8 0.5">
+      <div style="font-weight:800;font-size:30px">📷 Scans, photos & links</div>
+      <div style="position:relative;margin:26px auto 0;width:360px;height:300px;border:3px solid var(--ink);border-radius:12px;background:#efe6d6;transform:rotate(-3deg);overflow:hidden" id="scan">
+        <div style="padding:22px;filter:blur(1.4px);opacity:.75">
+          <div style="height:12px;background:#8b7d6b;margin-bottom:14px;width:70%"></div>
+          <div style="height:9px;background:#a89a86;margin-bottom:11px"></div><div style="height:9px;background:#a89a86;margin-bottom:11px;width:92%"></div><div style="height:9px;background:#a89a86;margin-bottom:11px"></div><div style="height:9px;background:#a89a86;margin-bottom:11px;width:80%"></div><div style="height:9px;background:#a89a86;margin-bottom:11px"></div><div style="height:9px;background:#a89a86;width:60%"></div>
+        </div>
+        <div id="ocrClean" style="position:absolute;inset:0;background:#fff;padding:20px;font-size:15px;line-height:1.45;clip-path:inset(0 0 100% 0)"><b style="font-size:18px">Chapter 4: Cells</b><br>The mitochondria is the site of aerobic respiration, releasing energy stored in glucose as ATP. Cells with high energy demands contain more mitochondria.</div>
+        <div id="scanline" style="position:absolute;left:0;right:0;height:6px;background:var(--pink);box-shadow:0 0 18px var(--pink)"></div>
+      </div>
+      <div class="chip gr" style="position:relative;margin-top:30px;font-size:20px;font-family:'Red Hat Mono'" data-a="pop 3.3 0.4">🔗 Paste a link → imported</div>
+    </div>
+  </section>
+
+  <!-- 7. STUDY SETS 30–36 -->
+  <section class="scene" data-s="30" data-e="36" data-bgword="RECALL">
+    <h1 class="h kin" style="left:0;right:0;top:90px;text-align:center;font-size:128px" data-t="0.05">Read once. <em>Remember it.</em></h1>
+    <div class="abs" style="left:120px;top:340px;width:400px;height:520px;perspective:1600px" data-a="up 0.4 0.5">
+      <div id="flip" style="position:absolute;inset:0;transform-style:preserve-3d">
+        <div class="card" style="inset:0;padding:32px;backface-visibility:hidden"><div style="font-weight:800;font-size:22px;color:var(--pink)">🃏 FLASHCARD</div><div style="font-size:38px;font-weight:800;margin-top:90px;line-height:1.15">How many days a week can staff work remotely?</div><div style="position:absolute;bottom:30px;color:var(--soft);font-size:20px">tap to flip</div></div>
+        <div class="card" style="inset:0;padding:32px;backface-visibility:hidden;transform:rotateY(180deg);background:var(--pink);color:#fff"><div style="font-weight:800;font-size:22px">ANSWER</div><div style="font-size:54px;font-weight:800;margin-top:70px">Up to 3 days</div><div style="font-size:21px;font-style:italic;margin-top:30px;border-left:4px solid #fff;padding-left:12px">“…up to three (3) days per week with manager approval.”</div></div>
+      </div>
+    </div>
+    <div class="card" style="left:570px;top:340px;width:540px;height:520px;padding:32px" data-a="up 0.6 0.5">
+      <div style="display:flex;justify-content:space-between;font-weight:800;font-size:22px"><span style="color:var(--pink)">✅ QUIZ</span><span>Question 4 of 5</span></div>
+      <div style="font-size:30px;font-weight:800;margin:24px 0 22px;line-height:1.2">Who has to approve a remote work schedule?</div>
+      <div style="border:3px solid var(--ink);border-radius:14px;padding:14px 18px;font-size:22px;font-weight:600;margin-bottom:12px">HR department</div>
+      <div id="qright" style="border:3px solid var(--ink);border-radius:14px;padding:14px 18px;font-size:22px;font-weight:600;margin-bottom:12px;display:flex;justify-content:space-between">Your manager<span id="qcheck" style="opacity:0">✓</span></div>
+      <div style="border:3px solid var(--ink);border-radius:14px;padding:14px 18px;font-size:22px;font-weight:600;margin-bottom:12px">The IT team</div>
+      <div style="display:flex;align-items:center;gap:12px;margin-top:16px;font-weight:800;font-size:22px">Score <div style="flex:1;height:16px;border:3px solid var(--ink);border-radius:9px;overflow:hidden"><div id="qbar" style="height:100%;width:60%;background:var(--good)"></div></div><span id="qscore">3/5</span></div>
+    </div>
+    <div class="card" style="left:1160px;top:340px;width:640px;height:520px;padding:32px" data-a="up 0.8 0.5">
+      <div style="font-weight:800;font-size:22px;color:var(--pink)">📋 KEY FACTS</div>
+      <table style="width:100%;margin-top:18px;border-collapse:collapse;font-size:21px">
+        <tr style="text-align:left;color:var(--soft)"><th style="padding:10px 0;border-bottom:3px solid var(--ink)">Fact</th><th style="border-bottom:3px solid var(--ink)">Value</th><th style="border-bottom:3px solid var(--ink)">Source</th></tr>
+        <tr data-a="fade 1.6 0.3"><td style="padding:14px 0;border-bottom:2px solid var(--line)">Remote days</td><td style="border-bottom:2px solid var(--line);font-weight:800">3 / week</td><td style="border-bottom:2px solid var(--line);color:var(--pink);font-weight:700">p. 1</td></tr>
+        <tr data-a="fade 1.9 0.3"><td style="padding:14px 0;border-bottom:2px solid var(--line)">Core hours</td><td style="border-bottom:2px solid var(--line);font-weight:800">10:00–16:00</td><td style="border-bottom:2px solid var(--line);color:var(--pink);font-weight:700">p. 1</td></tr>
+        <tr data-a="fade 2.2 0.3"><td style="padding:14px 0;border-bottom:2px solid var(--line)">Approver</td><td style="border-bottom:2px solid var(--line);font-weight:800">Manager</td><td style="border-bottom:2px solid var(--line);color:var(--pink);font-weight:700">p. 1</td></tr>
+        <tr data-a="fade 2.5 0.3"><td style="padding:14px 0;border-bottom:2px solid var(--line)">Equipment</td><td style="border-bottom:2px solid var(--line);font-weight:800">Laptop + allowance</td><td style="border-bottom:2px solid var(--line);color:var(--pink);font-weight:700">p. 2</td></tr>
+        <tr data-a="fade 2.8 0.3"><td style="padding:14px 0">Access</td><td style="font-weight:800">VPN only</td><td style="color:var(--pink);font-weight:700">p. 2</td></tr>
+      </table>
+    </div>
+    <div class="chip" style="left:50%;top:920px;margin-left:-300px;font-size:28px" data-a="up 3.4 0.4">Every card quoted from your file</div>
+  </section>
+
+  <!-- 8. FIX CODE 36–42 -->
+  <section class="scene" data-s="36" data-e="42" data-bgword="DEBUG">
+    <h1 class="h kin" style="left:80px;top:150px;font-size:118px;width:640px" data-t="0.05">Broken code? <em>Fixed. Line by line.</em></h1>
+    <div class="abs" style="left:84px;top:640px;width:600px;display:flex;flex-wrap:wrap;gap:12px" id="langchips"></div>
+    <div class="win" style="left:760px;top:140px;width:1090px;height:800px" data-a="right 0 0.6 200">
+      <div class="chrome"><i style="background:#ff6b8b"></i><i style="background:#ffd166"></i><i style="background:#7dff9b"></i><div class="url">docket.app/chat?mode=fix</div></div>
+      <div class="app" style="flex-direction:column;padding:22px 26px;gap:16px;background:#000">
+        <div style="display:flex;gap:10px;align-items:center;font-weight:600"><span style="border:1px solid #444;border-radius:8px;padding:5px 12px">Python ▾</span><span style="color:#7c7c88">average.py</span><span style="margin-left:auto;background:#b18cff;color:#120b20;border-radius:8px;padding:6px 14px;font-weight:700">Fix code  ⌃↵</span></div>
+        <div style="position:relative;background:#0d0d0f;border:1px solid #333;border-radius:12px;padding:12px 0">
+          <div class="lineband" style="top:12px;background:rgba(255,107,139,0);transform:translateY(74px)" id="band1"></div>
+          <div class="lineband" style="top:12px;background:rgba(255,209,102,0);transform:translateY(148px)" id="band2"></div>
+          <div class="code" style="position:relative"><span class="ln">1</span><span class="kw">def</span> <span class="fn">average</span>(scores):
+<span class="ln">2</span>    total = <span class="nu">0</span>
+<span class="ln">3</span>    <span class="kw">for</span> i <span class="kw">in</span> <span class="fn">range</span>(<span class="nu">1</span>, <span class="fn">len</span>(scores)):
+<span class="ln">4</span>        total += scores[i]
+<span class="ln">5</span>    <span class="kw">return</span> total / <span class="fn">len</span>(scores)</div>
+        </div>
+        <div style="display:flex;gap:10px;font-weight:700;font-size:15px" data-a="fade 1.0 0.3"><span style="color:#ff6b8b;border:1px solid #ff6b8b;border-radius:999px;padding:3px 12px">1 error</span><span style="color:#ffd166;border:1px solid #ffd166;border-radius:999px;padding:3px 12px">1 warning</span><span style="color:#6bd3ff;border:1px solid #6bd3ff;border-radius:999px;padding:3px 12px">1 suggestion</span></div>
+        <div class="dk-card" style="position:relative;border-color:#ff6b8b" data-a="up 1.3 0.35"><b style="color:#ff6b8b">Line 3 · error</b> — The loop starts at 1, so the first score is skipped. <span style="color:#7c7c88">Fix: loop over every score.</span></div>
+        <div class="dk-card" style="position:relative;border-color:#ffd166" data-a="up 1.7 0.35"><b style="color:#ffd166">Line 5 · warning</b> — An empty list divides by zero. <span style="color:#7c7c88">Fix: return 0 for an empty list.</span></div>
+        <div class="dk-card" style="position:relative;border-color:#6bd3ff" data-a="up 2.1 0.35"><b style="color:#6bd3ff">Line 2–4 · suggestion</b> — <span class="mono">sum()</span> does this in one line.</div>
+        <div style="position:relative;background:#0d0d0f;border:1px solid #7dff9b;border-radius:12px;padding:12px 0" data-a="up 2.7 0.45">
+          <div style="position:absolute;right:14px;top:10px;font-size:14px;color:#7dff9b;font-weight:700;border:1px solid #7dff9b;border-radius:7px;padding:3px 10px">⧉ copy</div>
+          <div style="position:absolute;left:18px;top:-12px;background:#000;padding:0 8px;font-size:13px;color:#7dff9b;font-weight:700;letter-spacing:.06em">COMPLETE FIXED CODE</div>
+          <div class="code"><span class="ln">1</span><span class="kw">def</span> <span class="fn">average</span>(scores):
+<span class="ln">2</span>    <span class="kw">if not</span> scores:
+<span class="ln">3</span>        <span class="kw">return</span> <span class="nu">0</span>
+<span class="ln">4</span>    <span class="kw">return</span> <span class="fn">sum</span>(scores) / <span class="fn">len</span>(scores)</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. MOBILE 42–50 -->
+  <section class="scene" data-s="42" data-e="50" data-bgword="POCKET">
+    <h1 class="h kin" style="left:80px;top:250px;font-size:126px;width:620px" data-t="0.05">Your docs, <em>in your pocket.</em></h1>
+    <div class="chip" style="left:86px;top:680px" data-a="up 0.9 0.4">🤖 Android app</div>
+    <div class="chip w2" style="left:330px;top:680px" data-a="up 1.05 0.4">📱 Phone-first web</div>
+    <div class="phone" style="left:780px;top:120px" data-a="up 0.2 0.7 300">
+      <div class="screen">
+        <div class="notch"></div>
+        <div class="sbar"><span>9:41</span><span>▂▄▆ ◔</span></div>
+        <div class="mhead"><span style="font-size:22px">☰</span><span class="mk" data-scale="2"></span>Docket<span style="margin-left:auto;font-family:'Funnel Sans';font-size:18px;border:1.5px solid #e2d6e2;border-radius:50%;width:32px;height:32px;display:grid;place-items:center">?</span></div>
+        <div class="mseg"><span class="on">Ask a doc</span><span>Fix code</span></div>
+        <div style="margin:0 16px;border:1.5px solid #e2d6e2;background:#fff;border-radius:14px;padding:10px 12px;display:flex;gap:10px;align-items:center;font-weight:700;font-size:15px"><span style="background:#ffd9e6;border-radius:6px;padding:6px 7px;font-size:11px">PDF</span>lease-agreement.pdf<span style="margin-left:auto;color:#c2306a;font-size:13px">view ↗</span></div>
+        <div class="mb u" style="top:250px" data-a="up 1.8 0.35">When is rent due?</div>
+        <div class="mb a" style="top:310px" data-a="up 2.2 0.35"><b style="color:#c2306a;font-size:12px;letter-spacing:.06em">DOCKET</b><br><span data-stream="2.3 10">Rent is due on the 1st of every month. A late fee applies after the 5th.</span><div class="mquote" data-a="fade 3.4 0.3">“Rent shall be paid on or before the 1st day of each month.” <b style="color:#c2306a;font-style:normal">p. 2</b></div></div>
+        <div class="mcomp"><span style="flex:1">Ask about lease-agreement…</span><div class="mic">🎤</div><div class="msend">↑</div></div>
+        <div class="abs" style="inset:0;background:#fbf6f2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;z-index:4" data-hide="1.4"><span class="mk" data-scale="7"></span><div class="pix" style="font-size:52px">Docket</div><div style="color:#5a5070;font-weight:600">Read it. Quote it.</div></div>
+      </div>
+    </div>
+    <div class="phone" style="left:1290px;top:160px;--r:4deg" data-a="up 0.5 0.7 300">
+      <div class="screen" style="background:#000;color:#e4e4e7">
+        <div class="notch"></div>
+        <div class="sbar" style="color:#fff"><span>9:41</span><span>▂▄▆ ◔</span></div>
+        <div class="mhead" style="color:#fff"><span style="font-size:22px">☰</span><span class="mk" data-scale="2"></span>Docket</div>
+        <div class="mseg" style="background:#15131d"><span class="on" style="background:#b18cff;color:#120b20">Ask a doc</span><span style="color:#a1a1aa">Fix code</span></div>
+        <div class="mb u" style="top:200px;background:#b18cff;color:#120b20">Late fee amount?</div>
+        <div class="mb a" style="top:260px;background:#15131d;border-color:#333;color:#e4e4e7">A late fee of ₹500 applies after the 5th…</div>
+        <div class="abs" style="left:0;right:0;bottom:0;height:520px;background:#15131d;border-top:1px solid #444;border-radius:26px 26px 0 0;padding:14px 22px;z-index:3;font-size:15px;line-height:1.6;color:#c9c9d2" data-a="up 3.0 0.6 560">
+          <div style="width:50px;height:5px;border-radius:3px;background:#555;margin:0 auto 14px"></div>
+          <div style="font-weight:700;color:#fff;font-size:18px;margin-bottom:8px">lease-agreement.pdf · p. 2</div>
+          <p><b style="color:#fff">4. Rent.</b> <mark class="hl" data-hl="3.7 0.7" style="color:#120b20">Rent shall be paid on or before the 1st day of each month.</mark></p>
+          <p style="margin-top:8px"><b style="color:#fff">5. Late payment.</b> <mark class="hl" data-hl="4.2 0.7" style="color:#120b20">A late fee of ₹500 applies to payments received after the 5th.</mark></p>
+          <p style="margin-top:8px"><b style="color:#fff">6. Deposit.</b> A deposit equal to two months' rent is held for the term.</p>
+        </div>
+      </div>
+    </div>
+    <div class="chip pk" style="left:1440px;top:96px;--r:5deg" data-a="pop 3.2 0.4">📄 Doc in a bottom sheet</div>
+    <div class="chip lv" style="left:1690px;top:880px;--r:-5deg" data-a="pop 4.0 0.4">☾ Light & dark</div>
+    <div class="chip gr" style="left:86px;top:770px" data-a="up 4.6 0.4">📤 Share any file to Docket</div>
+    <div class="chip w2" style="left:86px;top:860px" data-a="up 5.1 0.4">🧭 Guided tour</div>
+  </section>
+
+  <!-- 10. WHATSAPP 50–56 -->
+  <section class="scene" data-s="50" data-e="56" data-bgword="TEXT">
+    <h1 class="h kin" style="left:110px;top:260px;font-size:170px" data-t="0.05">It even <em>texts.</em></h1>
+    <div class="abs" style="left:116px;top:560px;width:620px;font-size:32px;font-weight:600;color:var(--soft);line-height:1.35" data-a="up 0.8 0.5">Send a PDF or a photo to the Docket bot on WhatsApp. Ask by text or voice note. Get quoted answers back.</div>
+    <div class="chip gr" style="left:116px;top:790px" data-a="pop 1.2 0.4">📲 WhatsApp bot</div>
+    <div class="phone" style="left:1160px;top:110px;--r:3deg" data-a="up 0.2 0.7 300">
+      <div class="screen" style="background:#efe7dc">
+        <div class="notch"></div>
+        <div style="height:120px;background:#0b6b5c;color:#fff;display:flex;align-items:flex-end;gap:12px;padding:0 18px 14px"><span style="font-size:22px">‹</span><div style="width:44px;height:44px;border-radius:50%;background:#fff;display:grid;place-items:center"><span class="mk" data-scale="2"></span></div><div><div style="font-weight:700;font-size:18px">Docket</div><div style="font-size:13px;opacity:.85">bot · online</div></div></div>
+        <div class="mb" style="right:14px;top:140px;background:#d9fdd3;display:flex;gap:10px;align-items:center" data-a="up 0.9 0.3"><span style="background:#ff6b8b;color:#fff;border-radius:6px;padding:8px 7px;font-size:11px;font-weight:700">PDF</span><div><b>lease-agreement.pdf</b><div style="font-size:12px;color:#667">3 pages</div></div></div>
+        <div class="mb" style="left:14px;right:70px;top:220px;background:#fff" data-a="up 1.5 0.3">Got it! 📄 Ask me anything about <b>lease-agreement.pdf</b>.</div>
+        <div class="mb" style="right:14px;top:300px;background:#d9fdd3" data-a="up 2.2 0.3">Can I keep a pet?</div>
+        <div class="mb" style="left:14px;right:40px;top:360px;background:#fff" data-a="up 2.8 0.3">Only with the landlord's written consent.<div style="border-left:3px solid #0b6b5c;padding-left:8px;margin-top:6px;font-style:italic;font-size:14px;color:#334">“No pets shall be kept on the premises without prior written consent.” — p. 3</div></div>
+        <div class="mb" style="right:14px;top:520px;background:#d9fdd3;display:flex;align-items:center;gap:10px;width:250px" data-a="up 3.8 0.3"><span style="font-size:20px">▶</span><div id="vnote" style="flex:1;display:flex;gap:3px;align-items:center;height:28px"></div><span style="font-size:13px;color:#667">0:04</span></div>
+        <div class="mb" style="left:14px;right:70px;top:590px;background:#fff" data-a="up 4.6 0.3">🎤 <i>“Kitna deposit dena hai?”</i><br>Two months' rent. <span style="color:#0b6b5c;font-weight:700">p. 2</span></div>
+        <div style="position:absolute;left:10px;right:10px;bottom:24px;height:50px;border-radius:25px;background:#fff;display:flex;align-items:center;padding:0 18px;color:#889">Message</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11. EVERYWHERE 56–60 -->
+  <section class="scene" data-s="56" data-e="60">
+    <div class="abs ribbon" style="left:-200px;top:110px;width:2400px;height:96px;background:var(--pink);border:4px solid var(--ink);transform:rotate(-5deg);overflow:hidden" data-dir="-1"><div class="rtxt" style="font:800 58px/90px 'Funnel Sans';color:#fff;white-space:nowrap;letter-spacing:-.02em"></div></div>
+    <div class="abs ribbon" style="left:-200px;top:850px;width:2400px;height:96px;background:var(--yellow);border:4px solid var(--ink);transform:rotate(4deg);overflow:hidden" data-dir="1"><div class="rtxt" style="font:800 58px/90px 'Funnel Sans';color:var(--ink);white-space:nowrap;letter-spacing:-.02em"></div></div>
+    <h1 class="h kin" style="left:0;right:0;top:330px;text-align:center;font-size:150px" data-t="0.05">Works <em>everywhere.</em></h1>
+    <div class="abs" style="left:0;right:0;top:560px;display:flex;justify-content:center;gap:22px">
+      <div class="card" style="position:relative;width:200px;height:170px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;font-weight:800;font-size:24px" data-a="pop 0.6 0.4"><span style="font-size:54px">🖥</span>Web</div>
+      <div class="card" style="position:relative;width:200px;height:170px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;font-weight:800;font-size:24px;background:#d4f5df" data-a="pop 0.75 0.4"><span style="font-size:54px">🤖</span>Android</div>
+      <div class="card" style="position:relative;width:200px;height:170px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;font-weight:800;font-size:24px;background:#e7f7ef" data-a="pop 0.9 0.4"><span style="font-size:54px">📲</span>WhatsApp</div>
+      <div class="card" style="position:relative;width:200px;height:170px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;font-weight:800;font-size:24px;background:#1d1530;color:#fff" data-a="pop 1.05 0.4"><span style="font-size:54px">🌙</span>Dark</div>
+      <div class="card" style="position:relative;width:200px;height:170px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;font-weight:800;font-size:24px;background:#ffd9e6" data-a="pop 1.2 0.4"><span style="font-size:54px">🌸</span>Light</div>
+    </div>
+    <div class="abs" style="left:0;right:0;top:770px;display:flex;justify-content:center;gap:16px;font-size:22px">
+      <span class="chip w2" style="position:relative;font-size:21px" data-a="up 1.7 0.35">🛡 Prompt-injection guard</span>
+      <span class="chip w2" style="position:relative;font-size:21px" data-a="up 1.85 0.35">💾 Chats stay in your browser</span>
+      <span class="chip w2" style="position:relative;font-size:21px" data-a="up 2.0 0.35">⬇ Export to Markdown</span>
+      <span class="chip w2" style="position:relative;font-size:21px" data-a="up 2.15 0.35">⚡ Powered by Groq</span>
+    </div>
+  </section>
+
+  <!-- 12. END 60–68 -->
+  <section class="scene" data-s="60" data-e="68.5">
+    <div class="abs ribbon" style="left:-200px;top:960px;width:2400px;height:96px;background:var(--yellow);border:4px solid var(--ink);transform:rotate(-3deg);overflow:hidden" data-dir="1"><div class="rtxt" style="font:800 58px/90px 'Funnel Sans';color:var(--ink);white-space:nowrap;letter-spacing:-.02em"></div></div>
+    <div class="abs" style="left:0;right:0;top:170px;display:flex;justify-content:center;align-items:center;gap:36px" data-a="pop 0.2 0.7">
+      <span class="mk" data-scale="12"></span>
+      <div class="pix" style="font-size:200px;line-height:1">Docket</div>
+    </div>
+    <h1 class="h kin" style="left:0;right:0;top:470px;text-align:center;font-size:120px" data-t="0.7">Read it. <em>Quote it.</em></h1>
+    <div class="abs" style="left:0;right:0;top:660px;display:flex;justify-content:center;gap:18px">
+      <span class="chip w2" style="position:relative" data-a="up 1.4 0.35">📄 PDF · DOCX · TXT · MD · scans</span>
+      <span class="chip w2" style="position:relative" data-a="up 1.55 0.35">🖥 Web · 🤖 Android · 📲 WhatsApp</span>
+      <span class="chip w2" style="position:relative" data-a="up 1.7 0.35">✅ Every answer quoted</span>
+    </div>
+    <div class="chip" style="left:50%;top:790px;margin-left:-215px;font-size:40px;padding:18px 40px;background:var(--pink);color:#fff;box-shadow:6px 6px 0 var(--ink)" data-a="pop 2.2 0.5">Start chatting →</div>
+  </section>
+
+  <div id="fade" style="position:absolute;inset:0;background:var(--paper);opacity:0;pointer-events:none"></div>
+</div>
+
+<script>
+const TOTAL = 68;
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const easeOut = (x) => 1 - Math.pow(1 - x, 3);
+const easeInOut = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+const back = (x) => { const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+const prog = (t, t0, d) => clamp((t - t0) / d);
+
+// ---- Docket pixel mark (same rows as components/DocketMark.tsx) ----
+const ROWS = ["..ooooooooo.....","..owwwwwwwoo....","..owwwwwwwofo...","..owwwwwwwoffo..","..owwwwwwwooooo.","..owwwwwwwwwwwo.","..owpppppwwwwwo.","..owwwwwwwwwwwo.","..owpppppppppwo.","..owwwwwwwwwwwo.","..owpppppppppwo.","..owwwwwwwwwwwo.","..owppppppwwwwo.","..owwwwwwwwwwwo.","..osssssssssssos","..ooooooooooooos","...ssssssssssss."];
+const COLORS = { o: "#2a1c45", w: "#ffffff", s: "#e7d3e6", p: "#d9467a", f: "#eadff2" };
+function markSvg(scale) {
+  let paths = "";
+  for (const key of Object.keys(COLORS)) {
+    let d = "";
+    ROWS.forEach((row, y) => { for (let x = 0; x < row.length; x++) { if (row[x] !== key) continue; let e = x; while (row[e + 1] === key) e++; d += `M${x} ${y}h${e - x + 1}v1h${x - e - 1}z`; x = e; } });
+    paths += `<path d="${d}" fill="${COLORS[key]}"/>`;
+  }
+  return `<svg viewBox="0 0 16 17" width="${16 * scale}" height="${17 * scale}" shape-rendering="crispEdges" style="display:block">${paths}</svg>`;
+}
+document.getElementById("bigmark").innerHTML = markSvg(13);
+document.querySelectorAll(".mk").forEach((el) => { el.style.display = "inline-block"; el.innerHTML = markSvg(+el.dataset.scale || 2); });
+
+// ---- kinetic headlines: split words ----
+document.querySelectorAll(".kin").forEach((h) => {
+  const t0 = +h.dataset.t || 0; let i = 0;
+  const wrap = (text, parent) => {
+    text.split(/(\s+)/).forEach((part) => {
+      if (!part) return;
+      if (/^\s+$/.test(part)) { parent.appendChild(document.createTextNode(" ")); return; }
+      const w = document.createElement("span"); w.className = "w";
+      const s = document.createElement("span"); s.textContent = part; s.dataset.a = `rise ${(t0 + i++ * 0.09).toFixed(2)} 0.55`;
+      w.appendChild(s); parent.appendChild(w);
+    });
+  };
+  [...h.childNodes].forEach((n) => {
+    if (n.nodeType === 3) { const frag = document.createDocumentFragment(); wrap(n.textContent, frag); h.replaceChild(frag, n); }
+    else if (n.tagName === "EM") { const txt = n.textContent; n.textContent = ""; wrap(txt, n); }
+  });
+});
+
+// ---- typing / streaming ----
+document.querySelectorAll("[data-type],[data-stream]").forEach((el) => { el.dataset.full = el.textContent; });
+
+// ---- background words ----
+document.querySelectorAll(".scene[data-bgword]").forEach((s) => {
+  const b = document.createElement("div"); b.className = "bgword"; b.textContent = s.dataset.bgword; s.prepend(b);
+});
+
+// ---- ribbons ----
+document.querySelectorAll(".rtxt").forEach((r) => { r.textContent = "UPLOAD · ASK · QUOTE · STUDY · FIX · ".repeat(8); });
+
+// ---- decorations (seeded) ----
+let seed = 7; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+const decos = [];
+const dHost = document.getElementById("decos");
+for (let i = 0; i < 16; i++) {
+  const el = document.createElement("div");
+  if (i % 3 === 0) { el.className = "sq"; } else { el.className = "deco"; el.textContent = ["+", "×", "○", "~"][i % 4]; el.style.fontSize = 36 + rnd() * 30 + "px"; }
+  dHost.appendChild(el);
+  decos.push({ el, x: rnd() * 1920, y: rnd() * 1080, a: rnd() * 6.28, sp: 0.2 + rnd() * 0.5, amp: 20 + rnd() * 40, r: rnd() * 90 });
+}
+
+// ---- wave / langs / chips built once ----
+const wave = document.getElementById("wave");
+for (let i = 0; i < 28; i++) { const b = document.createElement("div"); b.style.cssText = "width:10px;border-radius:5px;background:var(--pink)"; wave.appendChild(b); }
+const vnote = document.getElementById("vnote");
+for (let i = 0; i < 22; i++) { const b = document.createElement("div"); b.style.cssText = `width:4px;border-radius:2px;background:#0b6b5c;height:${6 + Math.abs(Math.sin(i * 1.7)) * 20}px`; vnote.appendChild(b); }
+const LANGS = ["हिंदी", "मराठी", "தமிழ்", "English", "Español", "বাংলা", "Français", "తెలుగు"];
+const langHost = document.getElementById("langs");
+const langEls = LANGS.map((l, i) => { const c = document.createElement("span"); c.className = "chip" + (i % 2 ? " w2" : ""); c.textContent = l; c.style.fontSize = "30px"; c.style.left = "0"; c.style.top = "20px"; langHost.appendChild(c); return c; });
+const CODE_LANGS = ["Python", "JavaScript", "TypeScript", "Java", "C", "C++", "C#", "Go", "Rust", "PHP", "Ruby", "SQL"];
+const lc = document.getElementById("langchips");
+CODE_LANGS.forEach((l, i) => { const c = document.createElement("span"); c.className = "chip " + ["w2", "pk", "lv", "gr"][i % 4]; c.style.position = "relative"; c.style.fontSize = "20px"; c.style.padding = "6px 16px"; c.textContent = l; c.dataset.a = `pop ${(0.9 + i * 0.08).toFixed(2)} 0.3`; lc.appendChild(c); });
+
+// ---- animation of a single element ----
+function anim(el, lt) {
+  const [type, t0s, ds, dist] = el.dataset.a.split(" ");
+  const t0 = +t0s, d = +ds || 0.5, D = dist ? +dist : null;
+  const raw = prog(lt, t0, d), p = easeOut(raw);
+  const r = el.style.getPropertyValue("--r") || getComputedStyle(el).getPropertyValue("--r") || "0deg";
+  let tf = "", op = p, filter = "";
+  switch (type) {
+    case "up": tf = `translateY(${(1 - p) * (D ?? 70)}px)`; break;
+    case "right": tf = `translateX(${(1 - p) * (D ?? 140)}px)`; break;
+    case "left": tf = `translateX(${-(1 - p) * (D ?? 140)}px)`; break;
+    case "pop": tf = `scale(${0.5 + 0.5 * back(raw)})`; op = clamp(raw * 3); break;
+    case "drop": tf = `translateY(${-(1 - back(raw)) * 160}px)`; op = clamp(raw * 3); break;
+    case "fade": break;
+    case "rise": tf = `translateY(${(1 - p) * 110}%) rotate(${(1 - p) * 6}deg)`; op = 1; break;
+    case "blur": filter = `blur(${(1 - p) * 20}px)`; break;
+  }
+  el.style.transform = `${tf} rotate(${r.trim() || "0deg"})`;
+  el.style.opacity = op;
+  if (filter) el.style.filter = filter;
+}
+
+const scenes = [...document.querySelectorAll(".scene")].map((el) => ({
+  el, s: +el.dataset.s, e: +el.dataset.e,
+  anims: [...el.querySelectorAll("[data-a]")],
+  types: [...el.querySelectorAll("[data-type]")],
+  streams: [...el.querySelectorAll("[data-stream]")],
+  hides: [...el.querySelectorAll("[data-hide]")],
+  hls: [...el.querySelectorAll("[data-hl]")],
+  flies: [...el.querySelectorAll(".fly")],
+  ribbons: [...el.querySelectorAll(".ribbon")],
+  bg: el.querySelector(".bgword"),
+}));
+
+function hooks(sc, lt, t) {
+  const id = sc.s;
+  if (id === 4) { // fly-in documents, then they drift
+    sc.flies.forEach((el, i) => {
+      const [fx, fy] = el.dataset.fx.split(" ").map(Number);
+      const p = easeOut(prog(lt, i * 0.08, 0.9));
+      const drift = Math.sin(t * 1.3 + i) * 10;
+      el.style.transform = `translate(${fx * (1 - p)}px, ${fy * (1 - p) + drift}px) rotate(${el.style.getPropertyValue("--r")})`;
+      el.style.opacity = p;
+    });
+  }
+  if (id === 24) {
+    [...wave.children].forEach((b, i) => {
+      const on = lt > 0.9 && lt < 3.4 ? 1 : 0.12;
+      b.style.height = 14 + on * (60 + 70 * Math.abs(Math.sin(lt * 9 + i * 0.7) * Math.cos(lt * 4.3 + i * 1.3))) + "px";
+    });
+    const idx = Math.floor(clamp((lt - 0.9) / 0.32, 0, 99));
+    langEls.forEach((c, i) => {
+      const k = i - (idx % LANGS.length);
+      const off = k === 0 ? 0 : k === -1 || k === LANGS.length - 1 ? -1 : 2;
+      const sub = ((lt - 0.9) / 0.32) % 1;
+      const pos = lt < 0.9 ? (i === 0 ? 0 : 2) : off === 0 ? 0 : off === -1 ? -1 : 2;
+      const e = easeOut(clamp(sub * 3));
+      const y = pos === 0 ? (1 - e) * 60 : pos === -1 ? -e * 60 : 60;
+      c.style.transform = `translateY(${y}px)`;
+      c.style.opacity = pos === 0 ? e : pos === -1 ? 1 - e : 0;
+      if (lt >= 3.0) { c.style.opacity = i === 0 ? 1 : 0; c.style.transform = "none"; }
+    });
+    const sp = easeInOut(prog(lt, 1.4, 1.8));
+    document.getElementById("scanline").style.top = sp * 294 + "px";
+    document.getElementById("scanline").style.opacity = sp > 0 && sp < 1 ? 1 : 0;
+    document.getElementById("ocrClean").style.clipPath = `inset(0 0 ${100 - sp * 100}% 0)`;
+  }
+  if (id === 30) {
+    const f = easeInOut(prog(lt, 1.6, 0.8));
+    document.getElementById("flip").style.transform = `rotateY(${f * 180}deg)`;
+    const q = prog(lt, 2.2, 0.3);
+    const qr = document.getElementById("qright");
+    qr.style.background = q > 0 ? "#d4f5df" : "#fff";
+    qr.style.borderColor = q > 0 ? "#13834a" : "#1d1530";
+    document.getElementById("qcheck").style.opacity = q;
+    document.getElementById("qbar").style.width = 60 + 20 * easeOut(prog(lt, 2.4, 0.5)) + "%";
+    document.getElementById("qscore").textContent = lt > 2.5 ? "4/5" : "3/5";
+  }
+  if (id === 36) {
+    const a = prog(lt, 0.9, 0.3);
+    document.getElementById("band1").style.background = `rgba(255,107,139,${0.22 * a})`;
+    document.getElementById("band2").style.background = `rgba(255,209,102,${0.18 * prog(lt, 1.6, 0.3)})`;
+  }
+  if (id === 50) {
+    [...vnote.children].forEach((b, i) => { b.style.opacity = lt > 3.8 + i * 0.03 ? 1 : 0.4; });
+  }
+  sc.ribbons.forEach((rb) => {
+    const dir = +rb.dataset.dir;
+    rb.firstElementChild.style.transform = `translateX(${dir > 0 ? -800 + ((t * 140) % 800) : -((t * 140) % 800)}px)`;
+  });
+}
+
+window.render = function (t) {
+  // background drift
+  document.getElementById("g1").style.transform = `translate(${200 + Math.sin(t * 0.25) * 300}px, ${-150 + Math.cos(t * 0.2) * 150}px)`;
+  document.getElementById("g2").style.transform = `translate(${1200 + Math.cos(t * 0.22) * 250}px, ${500 + Math.sin(t * 0.3) * 150}px)`;
+  document.getElementById("g3").style.transform = `translate(${800 + Math.sin(t * 0.18 + 2) * 500}px, ${100 + Math.cos(t * 0.27) * 300}px)`;
+  decos.forEach((d) => {
+    d.el.style.transform = `translate(${d.x + Math.sin(t * d.sp + d.a) * d.amp}px, ${d.y + Math.cos(t * d.sp * 0.8 + d.a) * d.amp}px) rotate(${d.r + t * 12 * d.sp}deg)`;
+  });
+
+  for (const sc of scenes) {
+    const inA = sc.s - 0.1, outB = sc.e + 0.12;
+    if (t < inA || t > outB) { sc.el.style.display = "none"; continue; }
+    sc.el.style.display = "block";
+    const lt = t - sc.s;
+    const pin = sc.s === 0 ? 1 : easeOut(prog(t, sc.s - 0.1, 0.4));
+    const pout = sc.e >= TOTAL ? 0 : easeInOut(prog(t, sc.e - 0.3, 0.42));
+    sc.el.style.opacity = Math.min(pin, 1 - pout);
+    sc.el.style.transform = `scale(${1 + 0.06 * pout - 0.03 * (1 - pin)})`;
+    sc.el.style.filter = `blur(${(1 - pin) * 14 + pout * 18}px)`;
+    if (sc.bg) sc.bg.style.transform = `translate(${-120 - lt * 40}px, -50%)`;
+    sc.anims.forEach((el) => anim(el, lt));
+    sc.types.forEach((el) => { const [t0, cps] = el.dataset.type.split(" ").map(Number); const n = Math.floor(clamp((lt - t0) * cps, 0, 999)); el.textContent = el.dataset.full.slice(0, n) + (n > 0 && n < el.dataset.full.length ? "▍" : ""); });
+    sc.streams.forEach((el) => { const [t0, wps] = el.dataset.stream.split(" ").map(Number); const words = el.dataset.full.split(" "); const n = Math.floor(clamp((lt - t0) * wps, 0, 999)); el.textContent = words.slice(0, n).join(" "); });
+    sc.hides.forEach((el) => { const h = prog(lt, +el.dataset.hide, 0.25); el.style.visibility = h >= 1 ? "hidden" : "visible"; if (!el.dataset.a) el.style.opacity = 1 - h; else el.style.opacity = Math.min(+el.style.opacity, 1 - h); });
+    sc.hls.forEach((el) => { const [t0, d] = el.dataset.hl.split(" ").map(Number); el.style.backgroundSize = `${easeInOut(prog(lt, t0, d)) * 100}% 100%`; });
+    hooks(sc, lt, t);
+  }
+  document.getElementById("fade").style.opacity = easeInOut(prog(t, TOTAL - 0.8, 0.8));
+};
+window.render(+(new URLSearchParams(location.search).get("t") || 0));
+</script>
+</body>
+</html>
